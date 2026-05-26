@@ -2,15 +2,10 @@ spring:
   application:
     name: document-api
   datasource:
-    # 🌍 OPCIÓN A: PRODUCCIÓN (COOLIFY) - Usa las variables inyectadas por el servidor
-    #url: ${SPRING_DATASOURCE_URL}
-    #username: ${SPRING_DATASOURCE_USERNAME}
-    #password: ${SPRING_DATASOURCE_PASSWORD}
-
-    # 💻 OPCIÓN B: LOCAL - Descomenta estas 3 líneas para pruebas en tu PC
-    url: jdbc:postgresql://51.91.159.188:5434/postgres
-    username: postgres
-    password: owm6AULTr8Q1l8jKCkSyJHDZz9PCrYTFaMJfFK5QK17Roe9Pn4uck1vr6TSvWzbJ
+    # 💻 LOCAL & PRODUCCIÓN (DINÁMICO CON FALLBACK LOCAL)
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://51.91.159.188:5434/postgres}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:owm6AULTr8Q1l8jKCkSyJHDZz9PCrYTFaMJfFK5QK17Roe9Pn4uck1vr6TSvWzbJ}
     
     driver-class-name: org.postgresql.Driver
   jpa:
