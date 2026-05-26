@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>8.- DR No Generación de Residuos</title>
+    <style>
+        @page { size: A4; margin: 0; }
+        body { margin: 0; padding: 0; background-color: white; font-family: 'Segoe UI', Arial, sans-serif; color: #333; font-size: 16px; }
+        .contenedor-pdf { width: 210mm; height: 297mm; margin: 0 auto; position: relative; box-sizing: border-box; overflow: hidden; }
+        .contenedor-principal { height: 100%; display: flex; flex-direction: column; padding: 15mm 20mm; box-sizing: border-box; }
+        
+        .encabezado { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 2px solid #0066cc; margin-bottom: 20px; }
+        .titulo-principal { margin: 0; font-size: 20px; font-weight: bold; color: #000; text-align: center; flex: 1; }
+        .logo { width: 140px; height: auto; }
+
+        .contenido-principal { line-height: 1.6; text-align: justify; }
+        .titulo-declara { text-align: center; font-size: 22px; font-weight: bold; margin: 20px 0; }
+        .lista-declaracion { margin: 15px 0; }
+        .item-declaracion { display: flex; margin-bottom: 10px; }
+        .numero-item { font-weight: bold; margin-right: 10px; min-width: 20px; }
+
+        .parrafo-fecha { text-align: center; font-weight: bold; margin: 20px 0; }
+        
+        /* Contenedor de firma fijado abajo pero antes del pie */
+        .seccion-firma { margin-top: auto; text-align: center; padding-bottom: 40mm; }
+        .logo-footer-img { width: 150px; height: auto; }
+        .parrafo-firmante { font-size: 14px; line-height: 1.4; margin-top: 5px; }
+
+        /* Pie de página absoluto al final del A4 */
+        .pie-pagina { 
+            position: absolute; 
+            bottom: 10mm; 
+            left: 20mm; 
+            right: 20mm; 
+            border-top: 1px solid #0066cc; 
+            padding-top: 8px; 
+            text-align: center; 
+            font-size: 11px; 
+            color: #666; 
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-pdf">
+        <div class="contenedor-principal">
+            <div class="encabezado">
+                <h1 class="titulo-principal">DECLARACIÓN RESPONSABLE DE NO GENERACIÓN DE RCDs</h1>
+                <img th:src="${logoBase64}" class="logo" />
+            </div>
+
+            <div class="contenido-principal">
+                <p>
+                    Por la presente, Eduardo Rivera Cabezas, con NIF 28818007L, Ingeniero
+                    Industrial colegiado número 4654 en el Colegio Oficial de Ingenieros Industriales de
+                    Andalucía Occidental, y con domicilio en Calle El Peñón 5 - 41940, localidad
+                    de Tomares, provincia de Sevilla
+                </p>
+
+                <h2 class="titulo-declara">DECLARA QUE</h2>
+
+                <p>
+                    La instalación fotovoltaica a realizar en 
+                    <strong th:text="${form['direccion'] ?: form['emplazamientoCalle'] ?: ''}">Calle Ejemplo</strong>, 
+                    <strong th:text="${form['otrosDatos'] ?: (form['numero'] ?: '')}">Nº</strong>
+                    – código postal <strong th:text="${form['codigoPostal'] ?: form['codigoPostalEmplazamiento'] ?: ''}">41015</strong>, 
+                    con Referencia Catastral <strong th:text="${form['referenciaCatastral'] ?: form['cups'] ?: ''}">7259005TG3475N0007WD</strong>, 
+                    en el término municipal de <strong th:text="${form['municipio'] ?: form['localidadEmplazamiento'] ?: ''}">Sevilla</strong>, 
+                    provincia de <strong th:text="${form['provincia'] ?: form['provinciaEmplazamiento'] ?: ''}">Sevilla</strong>:
+                </p>
+
+                <div class="lista-declaracion">
+                    <div class="item-declaracion">
+                        <span class="numero-item">1.</span>
+                        <span>Debido a su escasa entidad, no generará residuos de la construcción que, por volumen y
+                            naturaleza deban ser entregados a un gestor autorizado o al concesionario de la
+                            Mancomunidad.</span>
+                    </div>
+                    <div class="item-declaracion">
+                        <span class="numero-item">2.</span>
+                        <span>Que los residuos que se produzcan serán depositados en Puntos Limpios en aras de conseguir
+                            una alta protección del medio ambiente y una adecuada preservación de la naturaleza y el
+                            paisaje.</span>
+                    </div>
+                </div>
+
+                <p class="parrafo-fecha">
+                    En <span th:text="${form['ciudadFirma'] ?: form['localidadEmplazamiento'] ?: ''}">Sevilla</span>,
+                    a <span th:text="${form['dia'] ?: ''}">23</span>
+                    de <span th:text="${form['mes'] ?: ''}">abril</span>
+                    de <span th:text="${form['anio'] ?: ''}">2026</span>.
+                </p>
+            </div>
+
+            <!-- Firma fijada antes del pie -->
+            <div class="seccion-firma">
+                <img th:src="${firmaBase64}" class="logo-footer-img" />
+                <div class="parrafo-firmante">
+                    <strong>Eduardo Rivera Cabezas</strong><br />
+                    <strong>670308856</strong><br />
+                    <strong>erivera@solay.es</strong><br />
+                    <strong>Calle El Peñón 5 – 41940 – Tomares – Sevilla</strong>
+                </div>
+            </div>
+
+            <!-- Pie de página absoluto -->
+            <div class="pie-pagina">
+                <div style="margin-bottom: 2px;">www.solay.es</div>
+                <div>Paseo de Bollullos de la Mitación 18. Parque Industrial PIBO. 41110 Sevilla.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

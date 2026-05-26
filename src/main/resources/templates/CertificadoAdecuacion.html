@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>CERTIFICADO DE ADECUACIÓN AL REAL DECRETO 1699/2011</title>
+    <style>
+        /* ========== DISEÑO TRADUCIDO DE VUE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            font-size: 17px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contenedor-pdf {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contenedor-principal {
+            width: 210mm;
+            display: flex;
+            flex-direction: column;
+            padding: 10mm 15mm;
+            margin: 0 auto;
+            box-sizing: border-box;
+            min-height: 295mm;
+            background-color: white;
+            page-break-after: always;
+        }
+
+        /* ENCABEZADO */
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 18px 0;
+            border-bottom: 2px solid #000000;
+            margin-bottom: 20px;
+        }
+
+        .titulo-principal {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            text-align: center;
+            flex: 1;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+
+        /* CONTENIDO */
+        .contenido-principal {
+            line-height: 1.8;
+            font-size: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: justify;
+        }
+
+        .parrafo-tecnico {
+            margin: 10px 0;
+            text-align: justify;
+            font-size: 16px;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+            font-size: 16px;
+        }
+
+        .logo-footer {
+            display: flex;
+            justify-content: center;
+            margin: 80px 0 10px 0;
+        }
+
+        .logo-solay-footer {
+            width: 200px;
+            height: auto;
+        }
+
+        .firma {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        /* PIE DE PÁGINA */
+        .pie-pagina {
+            padding: 8px 0;
+            border-top: 1px solid #000000;
+            margin-top: auto;
+            text-align: center;
+            font-size: 12px;
+            color: #000;
+            page-break-inside: avoid;
+        }
+
+        .texto-pie {
+            margin: 2px 0;
+        }
+
+        @media print {
+            .contenedor-pdf {
+                width: 210mm !important;
+                height: 297mm !important;
+            }
+            .contenedor-principal {
+                padding: 20mm !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-pdf">
+        <div class="contenedor-principal">
+            
+            <!-- Encabezado con Logo -->
+            <div class="encabezado">
+                <h1 class="titulo-principal">CERTIFICADO DE ADECUACIÓN AL REAL DECRETO 1699/2011</h1>
+                <!-- Logo corporativo en Base64 -->
+                <img th:src="${logoBase64}" alt="Logo Solay" class="logo" />
+            </div>
+
+            <!-- Contenido Principal -->
+            <div class="contenido-principal">
+                <p>
+                    SOLAY INGENIEROS, S.L. empresa instaladora habilitada en baja tensión con C.I.F. B-09.848.912,
+                    <b>CERTIFICA</b> que la instalación eléctrica generadora fotovoltaica <b th:text="${form['almacenamiento'] ?: 'con almacenamiento'}">con almacenamiento</b>, situada en 
+                    <b th:text="${form['direccionCompleta'] ?: ''}">Dirección</b>, en la localidad de <b th:text="${form['localidadEmplazamiento'] ?: ''}">Localidad</b>, de la Provincia de 
+                    <b th:text="${form['provinciaEmplazamiento'] ?: ''}">Provincia</b>, y cuyo uso al que se destina es 
+                    <b th:text="${form['usoDestino'] ?: ''}">Uso</b>, cumple con todos y cada uno de los requisitos y 
+                    disposiciones reglamentarias en lo que a instalaciones eléctricas en baja tensión se refiere el:
+                </p>
+                <ul>
+                    <li>R.D. 842/2002 Reglamento Electrotécnico para Baja Tensión.</li>
+                    <li>R.D. 1699/2011 Que regula la conexión a red de instalaciones de producción de energía eléctrica de pequeña potencia.</li>
+                </ul>
+                <p>
+                    Y para que así conste y sirva de justificante, expido el presente certificado en <span th:text="${form['localidadEmplazamiento'] ?: 'Bollullos de la Mitación'}">Ciudad</span>, 
+                    a <b th:text="${form['dia'] ?: '01'}">01</b> de <b th:text="${form['mes'] ?: 'Julio'}">Julio</b> de <b th:text="${form['anio'] ?: '2024'}">2024</b>.
+                </p>
+                
+                <div class="logo-footer">
+                    <!-- Firma corporativa en Base64 -->
+                    <img th:src="${firmaBase64}" alt="Firma Solay" class="logo-solay-footer" />
+                </div>
+                <div class="firma">(firma y sello del Instalador Habilitado)</div>
+            </div>
+
+            <!-- Pie de página -->
+            <div class="pie-pagina">
+                <p class="texto-pie">www.solay.es</p>
+                <p class="texto-pie">Paseo de Bollullos de la Mitación 18. Parque Industrial PIBO. 41110 Sevilla.</p>
+                <p class="texto-pie">Página 1</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
